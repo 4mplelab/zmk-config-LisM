@@ -8,20 +8,88 @@ manifest:
       url-base: https://github.com/caksoylar
     - name: 4mplelab
       url-base: https://github.com/4mplelab
+    - name: cormoran
+      url-base: https://github.com/cormoran
   projects:
+    # ZeroShift: persistent expansion-socket module selection (MIT)
+    # 4mplelab fork of te9no/zmk-feature-zeroshift: adds Studio unlock requirement
+    - name: zmk-feature-zeroshift
+      remote: 4mplelab
+      revision: feature/studio-require-unlock
     - name: zmk
-      remote: zmkfirmware
-      # main branch @ 2026-08-06 (Zephyr v4.1.0+zmk-fixes)
-      revision: 268b1b1e82150460f00fd701bcd08583d5c75d29
+      remote: 4mplelab
+      # main+4mple @ 2026-12-10: cormoran/zmk main+dya + upstream zmkfirmware/zmk main (603bc3c, Zephyr v4.1.0+zmk-fixes)
+      revision: main+4mple
       import: app/west.yml
     - name: zmk-driver-paw3222
       remote: sekigon-gonnoc
       revision: main
-    - name: zmk-rgbled-widget
-      remote: caksoylar
-      # v0.3 support was split out to v0.3-branch; main now tracks ZMK main/Zephyr 4.x
+
+    - name: zmk-module-ble-management
+      remote: cormoran
+      # main @ 2026-07-05 (zmk-v0.4.0.0 tag not published yet for this module)
       revision: main
-    - name: zmk-feature-charge-indicator
+    # Battery History: unused (CONFIG_ZMK_BATTERY_HISTORY is off). Uncomment together with the dtsi includes.
+    # - name: zmk-module-battery-history
+    #   remote: cormoran
+    #   # main @ 2026-02-24 (no tags published for this module)
+    #   revision: 307755dd2ad4d320e14de162e8e5ef018f29d929
+    - name: zmk-module-settings-rpc
+      remote: cormoran
+      # main @ 2026-07-06 (zmk-v0.4.0.0 tag not published yet for this module)
+      revision: main
+    - name: zmk-module-runtime-input-processor
+      remote: cormoran
+      revision: main
+    - name: zmk-behavior-runtime-sensor-rotate
+      remote: cormoran
+      # main @ 2026-07-05 (zmk-v0.4.0.0 tag not published yet for this module)
+      revision: main
+
+    - name: zmk-feature-device-info
+      remote: cormoran
+      revision: main
+    - name: zmk-feature-runtime-combo
+      remote: cormoran
+      revision: main
+      import: true
+    - name: zmk-feature-runtime-macro
+      remote: cormoran
+      revision: main
+      import: true
+    # Runtime tap dance editable from 4mple Keeb Studio / DYA Studio
+    - name: zmk-feature-runtime-tapdance
+      remote: cormoran
+      revision: main
+      import: true
+    - name: zmk-feature-watchdog
+      remote: cormoran
+      revision: main
+    - name: zmk-feature-default-layer
+      remote: cormoran
+      # feat/settings-initialized-event: per-connection default layer over custom Studio RPC (4mple Keeb Studio 接続)
+      revision: feat/settings-initialized-event
+    # The host OS per connection (USB / BLE), for default-layer's per-OS layer (4mple Keeb Studio 接続).
+    - name: zmk-feature-os-detection
+      remote: cormoran
+      revision: main
+    - name: zmk-feature-fast-keymap
+      remote: cormoran
+      revision: main
+    # Physical key and active-layer notifications for Chirakey
+    # (4mplelab fork with encrypted notifications, same commit as LisM Pro)
+    - name: zmk-feature-input-stream
+      remote: 4mplelab
+      revision: feature/secure-stream-v2
+    - name: zmk-feature-custom-settings
+      remote: cormoran
+      revision: main
+    # Runtime hold-tap tapping term (4mple Keeb Studio 判定時間)
+    - name: zmk-feature-runtime-hold-tap
+      remote: 4mplelab
+      revision: main
+    # Status LED (battery, connection, layer, charging; 4mple Keeb Studio の LED)
+    - name: zmk-vfx-status-led
       remote: 4mplelab
       revision: main
   self:

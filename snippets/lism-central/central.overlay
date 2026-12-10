@@ -1,0 +1,20 @@
+/*
+ * Central: pointer input from this half's trackball (module_trackball, started
+ * only when ZeroShift selects it) and from the peripheral's trackball over split.
+ */
+#include "../lism-input-processors.dtsi"
+
+&peripheral_listener {
+    status = "okay";
+    input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
+         &scroll_runtime_input_processor_peripheral &mouse_runtime_input_processor_peripheral>;
+};
+
+&central_listener {
+    status = "okay";
+    device = <&module_trackball>;
+    input-processors =
+        <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
+         &scroll_runtime_input_processor_central &mouse_runtime_input_processor_central>;
+};
+

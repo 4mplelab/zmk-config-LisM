@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: MIT
+//
+// Carries ZeroShift reads and writes from the central (connected to Studio)
+// to the peripheral over the split relay. Based on te9no/zmk-config-LisM (MIT).
+
+#include <zephyr/kernel.h>
+#include <zephyr/logging/log.h>
+#include <zmk/event_manager.h>
+#if IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+#include <zmk/split/central.h>
+#endif
+#include "modules_profile.h"
+#include <zeroshift/relay.h>
+LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
+
+struct profile_query {
+    uint32_t id;
+    uint8_t source, write, modes[ZEROSHIFT_SLOT_COUNT];
+} __packed;
+struct profile_reply {
+    uint32_t id;
+    int32_t result;
+    uint8_t source;
+    struct zeroshift_state state;
+} __packed;
+ZMK_EVENT_DECLARE(profile_query);
+ZMK_EVENT_DECLARE(profile_reply);
+ZMK_EVENT_IMPL(profile_query);
+ZMK_EVENT_IMPL(profile_reply);
+ZMK_RELAY_EVENT_CENTRAL_TO_PERIPHERAL(profile_query, Lzq, source)
+ZMK_RELAY_EVENT_PERIPHERAL_TO_CENTRAL(profile_reply, Lza, source)
+
+#if IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+ZMK_RELAY_EVENT_HANDLE(profile_reply, Lza, source)
+
+/* Studio dispatches one request at a time on its dedicated RPC thread. */
+int lism_remote_profile(const uint8_t *requested, struct zeroshift_state *state) {
+    struct profile_query query = {.id = zeroshift_relay_begin(),
+                                  .source = ZMK_RELAY_EVENT_SOURCE_SELF,
+                                  .write = requested != NULL};
+    if (requested) {
+        memcpy(query.modes, requested, sizeof(query.modes));
+    }
+    raise_profile_query(query);
+    return zeroshift_relay_wait(query.id, state);
+}
+
+static int receive_reply(const zmk_event_t *eh) {
+    const struct profile_reply *reply = as_profile_reply(eh);
+    zeroshift_relay_complete(reply->id, reply->result, &reply->state);
+    return ZMK_EV_EVENT_HANDLED;
+}
+ZMK_LISTENER(lism_profile_reply, receive_reply);
+ZMK_SUBSCRIPTION(lism_profile_reply, profile_reply);
+#else
+ZMK_RELAY_EVENT_HANDLE(profile_query, Lzq, source)
+static int receive_query(const zmk_event_t *eh) {
+    const struct profile_query *query = as_profile_query(eh);
+    struct profile_reply reply = {.id = query->id, .source = ZMK_RELAY_EVENT_SOURCE_SELF};
+    reply.result = zeroshift_profile(query->write ? query->modes : NULL, &reply.state);
+    raise_profile_reply(reply);
+    return ZMK_EV_EVENT_HANDLED;
+}
+ZMK_LISTENER(lism_profile_query, receive_query);
+ZMK_SUBSCRIPTION(lism_profile_query, profile_query);
+#endif

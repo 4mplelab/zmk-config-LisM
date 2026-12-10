@@ -1,0 +1,4 @@
+name: lism-central
+append:
+  EXTRA_CONF_FILE: central.conf
+  EXTRA_DTC_OVERLAY_FILE: central.overlay

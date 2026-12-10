@@ -3,6 +3,8 @@
 #include <physical_layouts.dtsi>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <input/processors.dtsi>
+// Battery History: unused (see config/west.yml).
+// #include <behaviors/battery_history_request.dtsi>
 
 / {
     chosen {
@@ -139,9 +141,11 @@
         #address-cells = <1>;
         #size-cells = <0>;
 
-        trackball_split: trackball_split@0 {
+        // reg starts at 1: ZMK's split central treats reg 0 as "not discovered yet"
+        // (input_slot_is_pending() in app/src/split/bluetooth/central.c)
+        trackball_split: trackball_split@1 {
             compatible = "zmk,input-split";
-            reg = <0>;
+            reg = <1>;
         };
     };
 
@@ -150,16 +154,33 @@
         compatible = "zmk,input-listener";
         status = "disabled";
         device = <&trackball_split>;
-        // input-processors = 
-        //     <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
-        //     <&zip_xy_to_scroll_mapper>,
-        //     <&zip_scroll_scaler 1 16>;
     };
 
     // セントラルのためのリスナー（後でdeviceを割当）
     central_listener: central_listener {
         compatible = "zmk,input-listener";
         status = "disabled";
+    };
+
+    /* ステータス LED（XIAO の RGB LED: P0.26 赤・P0.30 緑・P0.06 青、Low で点灯）を PWM で点ける。
+     * 明るさと色の混ぜ合わせができる。zmk-vfx-status-led が使う。
+     * pwm0 は XIAO の既定で P0.17（充電の信号）を使うので、pwm1 にする。 */
+    status_leds {
+        compatible = "pwm-leds";
+        status_led_red: status_led_red {
+            pwms = <&pwm1 0 PWM_USEC(1000) PWM_POLARITY_INVERTED>;
+        };
+        status_led_green: status_led_green {
+            pwms = <&pwm1 1 PWM_USEC(1000) PWM_POLARITY_INVERTED>;
+        };
+        status_led_blue: status_led_blue {
+            pwms = <&pwm1 2 PWM_USEC(1000) PWM_POLARITY_INVERTED>;
+        };
+    };
+    aliases {
+        led-red = &status_led_red;
+        led-green = &status_led_green;
+        led-blue = &status_led_blue;
     };
 
     /* 充電ステータス */
@@ -170,7 +191,30 @@
     };
 };
 
+&pwm1 {
+    status = "okay";
+    pinctrl-0 = <&status_led_pwm_default>;
+    pinctrl-1 = <&status_led_pwm_sleep>;
+    pinctrl-names = "default", "sleep";
+};
+
 &pinctrl {
+    status_led_pwm_default: status_led_pwm_default {
+        group1 {
+            psels = <NRF_PSEL(PWM_OUT0, 0, 26)>,
+                    <NRF_PSEL(PWM_OUT1, 0, 30)>,
+                    <NRF_PSEL(PWM_OUT2, 0, 6)>;
+            nordic,invert;
+        };
+    };
+    status_led_pwm_sleep: status_led_pwm_sleep {
+        group1 {
+            psels = <NRF_PSEL(PWM_OUT0, 0, 26)>,
+                    <NRF_PSEL(PWM_OUT1, 0, 30)>,
+                    <NRF_PSEL(PWM_OUT2, 0, 6)>;
+            low-power-enable;
+        };
+    };
     spi0_default: spi0_default {
         group1 {
             psels = <NRF_PSEL(SPIM_SCK, 0, 5)>,
@@ -209,4 +253,31 @@
 
 &spi2 {
     status = "disabled";
+};
+#include "lism_modules.dtsi"
+
+/*
+ * Settings storage 32 KB -> 64 KB (both halves). The settings live here: keymap
+ * edits (one entry per changed key), Bluetooth bonds, runtime combos / macros /
+ * tap dances, encoder and trackball settings, ZeroShift. 32 KB left little room
+ * once most of the keymap is changed (NVS keeps one 4 KB sector free).
+ * The application partition gives up 32 KB (788 KB -> 756 KB; the right half uses
+ * about 53 %). SoftDevice and the UF2 bootloader stay where they are.
+ *
+ * NOTE: moving the storage start erases the saved settings once, on the first
+ * flash of this firmware (keymap edits, Bluetooth pairings). See README.
+ */
+&flash0 {
+    partitions {
+        /delete-node/ partition@ec000;
+
+        storage_partition: partition@e4000 {
+            label = "Storage";
+            reg = <0x000e4000 0x00010000>;
+        };
+    };
+};
+
+&code_partition {
+    reg = <0x00027000 0x000bd000>;
 };

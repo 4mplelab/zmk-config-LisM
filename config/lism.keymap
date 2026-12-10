@@ -5,42 +5,172 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
 #include <dt-bindings/zmk/mouse.h>
+#include <behaviors/runtime-sensor-rotate.dtsi>
+/* &rmacro <slot> / &rtd <id>: macros and tap dances made in 4mple Keeb Studio / DYA Studio */
+#include <behaviors/runtime_macro.dtsi>
+#include <behaviors/runtime_tapdance.dtsi>
+#include <behaviors/default_layer.dtsi>
+#include <dt-bindings/zmk_behavior_default_layer/default_layer.h>
+#include <behaviors/vfx_status_led.dtsi>
+#include <dt-bindings/zmk/vfx_status_led.h>
 
+/*
+ * &mt and &lt use 4mplelab/zmk-feature-runtime-hold-tap (ZMK's own hold-tap code, copied at build
+ * time) so 4mple Keeb Studio can change the tapping term without new firmware.
+ */
 &mt {
+    compatible = "zmk,behavior-runtime-hold-tap";
     tapping-term-ms = <300>;
     flavor = "balanced";
 };
 
 &lt {
+    compatible = "zmk,behavior-runtime-hold-tap";
     quick-tap-ms = <300>;
 };
 
 
 / {
-    macros {
-        emoji: emoji_macro {
-            compatible = "zmk,behavior-macro";
-            label = "EMOJI";
-            #binding-cells = <0>;
-            bindings = 
-                <&macro_press &kp CAPSLOCK>,
-                <&macro_tap &kp E>,
-                <&macro_release &kp CAPSLOCK>;
+    /*
+     * Default combos of the runtime combo module (cormoran/zmk-feature-runtime-combo):
+     * active right after flashing, editable from 4mple Keeb Studio / DYA Studio, and back
+     * after a settings erase. Standard zmk,combos cannot be changed at runtime.
+     * Slots follow the definition order.
+     */
+    runtime_combo_defaults {
+        compatible = "cormoran,runtime-combo-defaults";
+
+        combo_df {
+            display-name = "lparen";
+            timeout-ms = <50>;
+            key-positions = <12 13>;
+            bindings = <&kp LEFT_PARENTHESIS>;
+            layers = <0>;
         };
+
+        combo_sd {
+            display-name = "lbracket";
+            timeout-ms = <50>;
+            key-positions = <11 12>;
+            bindings = <&kp LEFT_BRACKET>;
+            layers = <0>;
+        };
+
+        combo_sa {
+            display-name = "lbrace";
+            timeout-ms = <50>;
+            key-positions = <11 10>;
+            bindings = <&kp LEFT_BRACE>;
+            layers = <0>;
+        };
+
+        combo_jk {
+            display-name = "rparen";
+            timeout-ms = <50>;
+            key-positions = <16 17>;
+            bindings = <&kp RIGHT_PARENTHESIS>;
+            layers = <0>;
+        };
+
+        combo_kl {
+            display-name = "rbracket";
+            timeout-ms = <50>;
+            key-positions = <17 18>;
+            bindings = <&kp RIGHT_BRACKET>;
+            layers = <0>;
+        };
+
+        combo_l_semicolon {
+            display-name = "rbrace";
+            timeout-ms = <50>;
+            key-positions = <18 19>;
+            bindings = <&kp RIGHT_BRACE>;
+            layers = <0>;
+        };
+
+        combo_ru {
+            display-name = "minus";
+            timeout-ms = <50>;
+            key-positions = <3 6>;
+            bindings = <&kp MINUS>;
+            layers = <0>;
+        };
+
+        combo_ei {
+            display-name = "plus";
+            timeout-ms = <50>;
+            key-positions = <2 7>;
+            bindings = <&kp PLUS>;
+            layers = <0>;
+        };
+
+        combo_wo {
+            display-name = "equal";
+            timeout-ms = <50>;
+            key-positions = <1 8>;
+            bindings = <&kp EQUAL>;
+            layers = <0>;
+        };
+
+    };
+
+    /*
+     * Q / 2 taps Esc and the emoji panel macro are runtime defaults (made on first start), so they can be
+     * edited in 4mple Keeb Studio / DYA Studio. On a keyboard with no tap dances / macros yet they become
+     * &rtd 0 and &rmacro 0.
+     */
+    q_esc_default {
+        compatible = "lism,runtime-tapdance-default";
+        tapdance-name = "Q / Esc";
+        bindings = <&kp Q>, <&kp ESC>;
+    };
+
+    emoji_default {
+        compatible = "cormoran,runtime-macro-default";
+        macro-name = "emoji";
+        bindings = <&macro_press &kp CAPSLOCK>, <&macro_tap &kp E>, <&macro_release &kp CAPSLOCK>;
     };
 
     behaviors {
-        encoder_msc: sensor_rotate_msc {
-            compatible = "zmk,behavior-sensor-rotate-var";
-            #sensor-binding-cells = <2>;
-            bindings = <&msc>, <&msc>;
-            tap-ms = <20>;
+
+        /*
+         * Clearing BLE registrations only on a 1-second hold (a short press does nothing), so it is
+         * not done by accident: &bt_hold BT_CLR_CMD 0 / &bt_hold BT_CLR_ALL_CMD 0.
+         */
+        bt_hold: bt_hold {
+            compatible = "zmk,behavior-hold-tap";
+            display-name = "BT Hold";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <1000>;
+            bindings = <&bt>, <&none>;
         };
 
-        encoder_kp: sensor_rotate_kp {
-            compatible = "zmk,behavior-sensor-rotate-var";
-            #sensor-binding-cells = <2>;
-            bindings = <&kp>, <&kp>;
+        rsr_scrl: rsr_scrl {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <20>;
+            cw-binding = <&msc SCRL_DOWN>;
+            ccw-binding = <&msc SCRL_UP>;
+        };
+
+        /*
+         * Every layer uses a runtime sensor rotate behavior, so 4mple Keeb Studio / DYA Studio
+         * can change what turning the encoder does on each layer (saved per layer).
+         * rsr_trans has no default: until set, the layer falls through to the one below.
+         */
+        rsr_vol: rsr_vol {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <20>;
+            cw-binding = <&kp C_VOL_UP>;
+            ccw-binding = <&kp C_VOL_DN>;
+        };
+
+        rsr_trans: rsr_trans {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <20>;
         };
     };
 
@@ -50,13 +180,13 @@
         default_layer {
             display-name = "Default Layer";
             bindings = <
-                &kp Q            &kp W              &kp E                 &kp R                   &kp T                                                  &kp Y          &kp U            &kp I              &kp O               &kp P
+                &rtd 0           &kp W              &kp E                 &kp R                   &kp T                                                  &kp Y          &kp U            &kp I              &kp O               &kp P
                 &kp A            &mt LALT S         &mt LSHIFT D          &mt LGUI F              &mt LCTRL G                                            &mt RCTRL H    &mt RGUI J       &mt RSHIFT K       &mt RALT L          &lt 3 SEMICOLON
                 &kp Z            &kp X              &kp C                 &kp V                   &kp B                                                  &kp N          &kp M            &kp COMMA          &kp DOT             &kp SLASH
                 &lt 4 DELETE     &tog 1             &lt 1 TAB             &msc SCRL_UP            &lt 2 SPACE       &lt 3 ESC           &lt 3 BACKSPACE  &lt 2 ENTER    &msc SCRL_UP     &kp F7             &kp F10             &lt 4 F12 
                                                     &msc SCRL_LEFT        &msc SCRL_DOWN          &msc SCRL_RIGHT                                        &msc SCRL_LEFT &msc SCRL_DOWN   &msc SCRL_RIGHT
             >;
-            sensor-bindings = <&encoder_msc SCRL_UP SCRL_DOWN>;
+            sensor-bindings = <&rsr_scrl &rsr_scrl>;
         };
 
         layer_1 {
@@ -68,6 +198,7 @@
                 &trans           &trans             &trans                &trans                  &trans            &trans              &trans           &trans         &trans           &kp DOWN           &trans              &kp LG(W)
                                                     &trans                &trans                  &trans                                                 &trans         &trans           &trans
             >;
+            sensor-bindings = <&rsr_trans &rsr_trans>;
         };
 
         layer_2 {
@@ -79,34 +210,36 @@
                 &trans           &kp DOT            &kp NUMBER_0          &kp UP                  &kp LANG2         &trans              &trans           &kp LANG1      &kp UP           &kp RS(RC(TAB))    &kp RC(TAB)         &kp F12 
                                                     &kp LEFT              &kp DOWN                &kp RIGHT                                              &kp LEFT       &kp DOWN         &kp RIGHT
             >;
-            sensor-bindings = <&encoder_kp C_VOL_UP C_VOL_DN>;
+            sensor-bindings = <&rsr_vol &rsr_vol>;
         };
 
         layer_3 {
             display-name = "Mark Layer";
             bindings = <
                 &kp LS(LG(N4))   &kp F4             &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS   &none                                                  &kp TILDE      &kp EXCLAMATION  &kp AT_SIGN        &kp HASH            &kp DOLLAR
-                &emoji           &kp F5             &kp LEFT_BRACKET      &kp RIGHT_BRACKET       &none                                                  &kp GRAVE      &kp UNDER        &kp SINGLE_QUOTE   &kp DOUBLE_QUOTES   &kp BACKSLASH
+                &rmacro 0        &kp F5             &kp LEFT_BRACKET      &kp RIGHT_BRACKET       &none                                                  &kp GRAVE      &kp UNDER        &kp SINGLE_QUOTE   &kp DOUBLE_QUOTES   &kp BACKSLASH
                 &kp KP_NUMLOCK   &kp F11            &kp LEFT_BRACE        &kp RIGHT_BRACE         &none                                                  &kp PIPE       &kp PERCENT      &kp CARET          &kp AMPERSAND       &kp ASTERISK
                 &trans           &trans             &kp NUMBER_0          &trans                  &kp SPACE         &trans              &trans           &kp ENTER      &trans           &none              &none               &kp F12 
                                                     &trans                &trans                  &trans                                                 &trans         &trans           &trans
             >;
+            sensor-bindings = <&rsr_trans &rsr_trans>;
         };
 
         layer_4 {
             display-name = "Device Layer";
             bindings = <
-                &none            &none              &none                 &none                   &bt BT_CLR                                             &bt BT_SEL 0   &bt BT_SEL 1     &bt BT_SEL 2       &bt BT_SEL 3        &bt BT_SEL 4
+                &none            &none              &none                 &none                   &bt_hold BT_CLR_CMD 0                                      &bt BT_SEL 0   &bt BT_SEL 1     &bt BT_SEL 2       &bt BT_SEL 3        &bt BT_SEL 4
                 &none            &none              &none                 &none                   &none                                                  &none          &none            &none              &none               &none
                 &sys_reset       &none              &none                 &none                   &none                                                  &none          &none            &none              &none               &sys_reset
-                &bootloader      &bt BT_CLR_ALL     &none                 &none                   &none             &none               &studio_unlock   &none          &none            &none              &none               &bootloader
+                &bootloader      &bt_hold BT_CLR_ALL_CMD 0 &none                &none                   &none             &none               &studio_unlock   &none          &none            &none              &none               &bootloader
                                                     &trans                &trans                  &trans                                                 &trans         &trans           &trans
             >;
+            sensor-bindings = <&rsr_trans &rsr_trans>;
         };
 
         layer_5 {
             status = "reserved";
-            display-name = "Brank Layer";
+            display-name = "Blank Layer";
             bindings = <
                 &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
                 &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
@@ -114,11 +247,12 @@
                 &trans           &trans             &trans                &trans                  &trans            &trans              &trans           &trans       &trans           &trans             &trans              &trans
                                                     &trans                &trans                  &trans                                                 &trans       &trans           &trans
             >;
+            sensor-bindings = <&rsr_trans &rsr_trans>;
         };
 
         layer_6 {
             status = "reserved";
-            display-name = "Brank Layer";
+            display-name = "Blank Layer";
             bindings = <
                 &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
                 &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
@@ -126,11 +260,12 @@
                 &trans           &trans             &trans                &trans                  &trans            &trans              &trans           &trans       &trans           &trans             &trans              &trans
                                                     &trans                &trans                  &trans                                                 &trans       &trans           &trans
             >;
+            sensor-bindings = <&rsr_trans &rsr_trans>;
         };
 
         layer_7 {
             status = "reserved";
-            display-name = "Brank Layer";
+            display-name = "Blank Layer";
             bindings = <
                 &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
                 &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
@@ -138,6 +273,111 @@
                 &trans           &trans             &trans                &trans                  &trans            &trans              &trans           &trans       &trans           &trans             &trans              &trans
                                                     &trans                &trans                  &trans                                                 &trans       &trans           &trans
             >;
+            sensor-bindings = <&rsr_trans &rsr_trans>;
+        };
+
+        layer_8 {
+            status = "reserved";
+            display-name = "Blank Layer";
+            bindings = <
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans            &trans              &trans           &trans       &trans           &trans             &trans              &trans
+                                                    &trans                &trans                  &trans                                                 &trans       &trans           &trans
+            >;
+            sensor-bindings = <&rsr_trans &rsr_trans>;
+        };
+
+        layer_9 {
+            status = "reserved";
+            display-name = "Blank Layer";
+            bindings = <
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans            &trans              &trans           &trans       &trans           &trans             &trans              &trans
+                                                    &trans                &trans                  &trans                                                 &trans       &trans           &trans
+            >;
+            sensor-bindings = <&rsr_trans &rsr_trans>;
+        };
+
+        layer_10 {
+            status = "reserved";
+            display-name = "Blank Layer";
+            bindings = <
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans            &trans              &trans           &trans       &trans           &trans             &trans              &trans
+                                                    &trans                &trans                  &trans                                                 &trans       &trans           &trans
+            >;
+            sensor-bindings = <&rsr_trans &rsr_trans>;
+        };
+
+        layer_11 {
+            status = "reserved";
+            display-name = "Blank Layer";
+            bindings = <
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans            &trans              &trans           &trans       &trans           &trans             &trans              &trans
+                                                    &trans                &trans                  &trans                                                 &trans       &trans           &trans
+            >;
+            sensor-bindings = <&rsr_trans &rsr_trans>;
+        };
+
+        layer_12 {
+            status = "reserved";
+            display-name = "Blank Layer";
+            bindings = <
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans            &trans              &trans           &trans       &trans           &trans             &trans              &trans
+                                                    &trans                &trans                  &trans                                                 &trans       &trans           &trans
+            >;
+            sensor-bindings = <&rsr_trans &rsr_trans>;
+        };
+
+        layer_13 {
+            status = "reserved";
+            display-name = "Blank Layer";
+            bindings = <
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans            &trans              &trans           &trans       &trans           &trans             &trans              &trans
+                                                    &trans                &trans                  &trans                                                 &trans       &trans           &trans
+            >;
+            sensor-bindings = <&rsr_trans &rsr_trans>;
+        };
+
+        layer_14 {
+            status = "reserved";
+            display-name = "Blank Layer";
+            bindings = <
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans            &trans              &trans           &trans       &trans           &trans             &trans              &trans
+                                                    &trans                &trans                  &trans                                                 &trans       &trans           &trans
+            >;
+            sensor-bindings = <&rsr_trans &rsr_trans>;
+        };
+
+        layer_15 {
+            status = "reserved";
+            display-name = "Blank Layer";
+            bindings = <
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
+                &trans           &trans             &trans                &trans                  &trans            &trans              &trans           &trans       &trans           &trans             &trans              &trans
+                                                    &trans                &trans                  &trans                                                 &trans       &trans           &trans
+            >;
+            sensor-bindings = <&rsr_trans &rsr_trans>;
         };
     };
 

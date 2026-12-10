@@ -1,0 +1,83 @@
+/*
+ * LisM expansion socket (ZeroShift).
+ * Every module driver is defined here with zephyr,deferred-init and started
+ * by src/zeroshift/modules.c only when ZeroShift selects it.
+ *
+ * FPC wiring (pcb/modules, see Obsidian Knowledge/lism-module-fpc-pinout):
+ *   FPC2 = P0.10 (NFC2)  stick up    / encoder A / PAW3222 CS
+ *   FPC3 = D6            stick right / encoder B / PAW3222 MOTION
+ *   FPC4 = D4            stick left  / push & key switch / PAW3222 SDIO
+ *   FPC5 = D5            stick down  / push & key switch / PAW3222 SCLK
+ */
+
+/*
+ * Scan only the main matrix. Module keys are raised directly by
+ * src/zeroshift/modules.c on row 4. Do not use kscan0 (composite with the
+ * zero-size mock kscan2): on Zephyr 4.1 it produces phantom presses on row 4
+ * (scroll left/down/right stuck). See Obsidian Knowledge/lism-zephyr41-nfc-pin-stuck.
+ */
+/ {
+    chosen {
+        zmk,kscan = &kscan1;
+    };
+};
+
+&spi0 {
+    status = "okay";
+    zephyr,deferred-init;
+
+    module_trackball: trackball@0 {
+        status = "okay";
+        compatible = "pixart,paw3222";
+        reg = <0>;
+        spi-max-frequency = <2000000>;
+        irq-gpios = <&xiao_d 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        zephyr,deferred-init;
+    };
+};
+
+&sensors {
+    triggers-per-rotation = <12>;
+};
+
+/ {
+    /* Vertical and horizontal encoders share this wiring. */
+    module_encoder: module_encoder {
+        compatible = "lism,deferred-ec11", "alps,ec11";
+        zephyr,deferred-init;
+        a-gpios = <&gpio0 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        b-gpios = <&xiao_d 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        steps = <12>;
+    };
+
+    /*
+     * Encoder push and the key switch module: a switch between FPC4 and FPC5.
+     * FPC5 is held LOW (module_push_drive) and FPC4 is read with a pull-up, so
+     * nothing drives the socket HIGH: if a module that ties these lines to GND
+     * is fitted instead (the 4-way stick), no output is shorted (2026-12-08).
+     */
+    module_push: module_push {
+        compatible = "zmk,kscan-gpio-direct";
+        zephyr,deferred-init;
+        wakeup-source;
+        input-gpios = <&xiao_d 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+    };
+
+    module_push_drive: module_push_drive {
+        compatible = "lism,module-pin";
+        gpios = <&xiao_d 5 GPIO_ACTIVE_HIGH>;
+    };
+
+    /* 4-way stick: each direction pulls to GND. Order = row 4 columns 0-3. */
+    module_stick: module_stick {
+        compatible = "zmk,kscan-gpio-direct";
+        zephyr,deferred-init;
+        wakeup-source;
+        input-gpios
+            = <&gpio0 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // up
+            , <&xiao_d 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // right
+            , <&xiao_d 5 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // down
+            , <&xiao_d 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   // left
+            ;
+    };
+};

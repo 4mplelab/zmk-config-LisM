@@ -1,13 +1,17 @@
 {
   "name": "ZMK Local Build",
-  "build": { "dockerfile": "Dockerfile" },
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
   "remoteUser": "root",
   "workspaceFolder": "/workspaces/zmk-config",
+  "initializeCommand": "mkdir -p /tmp/zmk-local-modules",
   "mounts": [
     "source=lism-zmk-root-user,target=/root,type=volume",
-    "source=${localWorkspaceFolder},target=/workspaces/zmk-config,type=bind"
+    "source=${localWorkspaceFolder},target=/workspaces/zmk-config,type=bind",
+    "source=${localEnv:ZMK_LOCAL_MODULES_DIR:/tmp/zmk-local-modules},target=/workspaces/local-modules,type=bind"
   ],
-  "postCreateCommand": "bash .devcontainer/setup-west.sh",
+  "postCreateCommand": "git config --global --add safe.directory '*' && git submodule update --init && bash tools/setup-west.sh",
   "customizations": {
     "vscode": {
       "settings": {

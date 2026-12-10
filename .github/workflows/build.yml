@@ -11,6 +11,7 @@ on:
       - 'config/**'
       - 'snippets/**'
       - 'build.yaml'
+      - 'THIRD-PARTY-LICENSES.txt'
   pull_request:
     paths:
       - '.github/workflows/build.yml'
@@ -18,8 +19,19 @@ on:
       - 'config/**'
       - 'snippets/**'
       - 'build.yaml'
+      - 'THIRD-PARTY-LICENSES.txt'
 
 jobs:
+  # THIRD-PARTY-LICENSES.txt（FW に入っているソフトウェアとライセンス）が west.yml・build.yaml と合っているか。
+  # 合っていなければ make licenses で作り直す（リリースはこれが合っていないと止まる）。
+  licenses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - run: bash tools/scripts/licenses-check.sh .
+
   build:
     # main branch @ 2026-08-06 (matches config/west.yml zmk revision)
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@268b1b1e82150460f00fd701bcd08583d5c75d29

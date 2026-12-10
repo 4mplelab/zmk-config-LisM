@@ -1,7 +1,7 @@
 layout: {zmk_keyboard: lism}
 layers:
   Default Layer:
-  - Q
+  - {t: Q, h: 2x Esc}
   - W
   - E
   - R
@@ -245,3 +245,37 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
+combos:
+- p: [12, 13]
+  k: (
+  l: [Default Layer]
+- p: [11, 12]
+  k: '['
+  l: [Default Layer]
+- p: [11, 10]
+  k: '{'
+  l: [Default Layer]
+- p: [16, 17]
+  k: )
+  l: [Default Layer]
+- p: [17, 18]
+  k: ']'
+  l: [Default Layer]
+- p: [18, 19]
+  k: '}'
+  l: [Default Layer]
+- p: [3, 6]
+  k: '-'
+  l: [Default Layer]
+  a: top
+  s: -0.35
+- p: [2, 7]
+  k: +
+  l: [Default Layer]
+  a: top
+  s: 0.0
+- p: [1, 8]
+  k: '='
+  l: [Default Layer]
+  a: top
+  s: 0.25

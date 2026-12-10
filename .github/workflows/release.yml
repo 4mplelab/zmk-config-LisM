@@ -3,8 +3,8 @@ name: Release (ZMK reusable workflow)
 on:
   push:
     tags:
-      - "v*"      # 例: v1.0.0
-      - "!v*-dya" # DYA Studio対応版(dya-studio_zmk-v0.4ブランチ)のタグは除外
+      - "v*"        # 例: v2.0.0（main：4mple Keeb Studio 対応版）
+      - "!v*-zmk*"  # 公式 ZMK 版（zmk-official ブランチ）のタグは除外
 
 permissions:
   contents: write
@@ -28,6 +28,9 @@ jobs:
     steps:
       - name: Checkout repository (optional for changelog)
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # 前のリリースのタグと比べるため、履歴とタグをすべて取る
+          submodules: true # tools/（zip を作るスクリプト）
       
       - name: Generate release notes
         id: notes
@@ -37,25 +40,50 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           
+      # .github/release-notice.md を、前のリリース（公式 ZMK 版 -zmk を除く v* のタグ）から書き換えたときだけ
+      # リリースノートの先頭に載せる（設定が消える版など）。書き換えなければ次の版には載らない。
+      - name: Release notice
+        id: notice
+        run: |
+          f=.github/release-notice.md
+          prev=$(git describe --tags --abbrev=0 --match 'v*' --exclude '*-zmk*' "${GITHUB_REF_NAME}^" 2>/dev/null || true)
+          show=no
+          if [ -f "$f" ]; then
+            if [ -z "$prev" ] || ! git diff --quiet "$prev" "$GITHUB_REF_NAME" -- "$f"; then show=yes; fi
+          fi
+          echo "previous release: ${prev:-none} / notice: $show"
+          {
+            echo 'body<<NOTICE_EOF'
+            if [ "$show" = yes ]; then cat "$f"; echo; fi
+            echo 'NOTICE_EOF'
+          } >> "$GITHUB_OUTPUT"
+
       - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
           name: firmware
           path: dist
 
-      - name: Create a single ZIP archive from artifacts
+      # lism-<版>.zip：版を付けた .uf2、書き込み方の README.txt、THIRD-PARTY-LICENSES.txt（make licenses で作る）。
+      # ライセンス一覧が west.yml・build.yaml と合っていなければ、ここで止まる。
+      - name: Package the release
+        env:
+          PRODUCT: lism
+          PRODUCT_NAME: LisM
+          TAG: ${{ github.ref_name }}
+          DOCS_URL: https://4mplelab.github.io/LisM/firmware/
         run: |
-          cd dist
           sudo apt-get update
           sudo apt-get install -y zip
-          # 1ファイルにまとめる（既存ZIPがあれば上書き）
-          zip -r firmware.zip .
-  
+          bash tools/scripts/package-release.sh dist
+
       - name: Create GitHub Release and attach assets
         uses: softprops/action-gh-release@v2
         with:
-          body: ${{ steps.notes.outputs.changelog }}
+          body: |
+            ${{ steps.notice.outputs.body }}
+            ${{ steps.notes.outputs.changelog }}
           files: |
-            dist/**/*.zip
+            dist/lism-*.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

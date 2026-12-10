@@ -1,5 +1,11 @@
 parse_config:
+  zmk_combos:
+    combo_df: {align: mid}
+    combo_ru: {align: top, slide: -0.35}
+    combo_ei: {align: top, slide: 0}
+    combo_wo: {align: top, slide: 0.25}
   raw_binding_map:
+    "&q_esc": {tap: Q, hold: "2x Esc"}
     # self behaviors
     "&kp RG(LEFT)":
       tap: $$mdi:page-previous-outline$$
@@ -72,7 +78,7 @@ parse_config:
       tap: $$mdi:backspace$$
       shifted: $$mdi:backspace-reverse-outline$$
 
-    # Bluetooth
+    # BLE
     "&bt BT_SEL 0":
       shifted: $$mdi:bluetooth-connect$$
       tap: ""
@@ -97,6 +103,15 @@ parse_config:
       shifted: $$mdi:usb$$
       tap: $$mdi:toggle-switch$$
       hold: $$mdi:bluetooth$$
+    # Clearing registrations: only on a 1-second hold (&bt_hold)
+    "&bt_hold BT_CLR_CMD 0":
+      shifted: $$mdi:bluetooth-off$$
+      tap: CLR
+      hold: 長押し
+    "&bt_hold BT_CLR_ALL_CMD 0":
+      shifted: $$mdi:bluetooth-off$$
+      tap: CLR ALL
+      hold: 長押し
     "&bt BT_PRV":
       shifted: $$mdi:bluetooth-connect$$
       tap: ""

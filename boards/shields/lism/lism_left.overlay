@@ -1,1 +1,3 @@
 #include "lism.dtsi"
+// Battery History: unused (see config/west.yml).
+// #include <behaviors/battery_history_request.dtsi>

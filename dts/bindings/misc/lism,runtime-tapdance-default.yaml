@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+description: |
+  A tap dance made in the runtime tap dance module (cormoran/zmk-feature-runtime-tapdance) when the
+  keyboard starts and no tap dance has this name yet - like cormoran,runtime-macro-default does for
+  macros. It is then saved like one made in 4mple Keeb Studio, so it can be edited there. On a keyboard
+  with no tap dances yet, the first default gets id 0 (&rtd 0), the next 1, and so on.
+
+compatible: "lism,runtime-tapdance-default"
+
+properties:
+  tapdance-name:
+    type: string
+    required: true
+  bindings:
+    type: phandle-array
+    required: true
+    description: One, two or three bindings, for 1, 2 and 3 taps.

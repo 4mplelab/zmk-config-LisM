@@ -3,24 +3,59 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 自作キーボード LisMのファームウェアです。  
-DYA Studio対応版は[dya-studio_zmk-v0.4](https://github.com/4mplelab/zmk-config-LisM/tree/dya-studio_zmk-v0.4)ブランチから取得できます。
+キーマップや設定は、ブラウザのアプリ [4mple Keeb Studio](https://github.com/4mplelab/keeb-studio) で変えられます。
+公式の ZMK だけで作る版（ZMK Studio 用）は [zmk-official](https://github.com/4mplelab/zmk-config-LisM/tree/zmk-official) ブランチにあります（新しい機能は入れず、必要なときだけ直します）。
 
-## 生成されるファームウェア一覧
+## ファームウェア
 
-| ファームウェア名                                 | 説明                                    |
-|---------------------------------------------- |---------------------------------------|
-| `lism_left_peripheral_non_trackball.uf2`      | 左側 ペリフェラル 非トラックボール     |
-| `lism_left_peripheral_4waystick.uf2`          | 左側 ペリフェラル 4wayスティック       |
-| `lism_left_peripheral_trackball.uf2`          | 左側 ペリフェラル トラックボール       |
-| `lism_right_central_non_trackball.uf2`        | 右側 セントラル 非トラックボール       |
-| `lism_right_central_4waystick.uf2`            | 右側 セントラル 4wayスティック       |
-| `lism_right_central_trackball.uf2`            | 右側 セントラル トラックボール         |
-| `lism_right_central_non_trackball_studio.uf2` | 右側 セントラル 非トラックボール (ZMK Studio 対応) |
-| `lism_right_central_4waystick_studio.uf2` | 右側 セントラル 4wayスティック (ZMK Studio 対応) |
-| `lism_right_central_trackball_studio.uf2`     | 右側 セントラル トラックボール (ZMK Studio 対応)   |
-| `settings_reset-seeeduino_xiao_ble-zmk.uf2`   | 設定リセット用                        |
+リリースのページから `lism-<版>.zip` を保存して開きます。中身は次のとおりです（`<版>` は v2.0.0 など）。
 
-## ローカルビルド手順
+| ファイル | 説明 |
+|---|---|
+| `lism-right-cen-<版>.uf2` | 右手・セントラル（パソコンとつながる側） |
+| `lism-left-per-<版>.uf2` | 左手・ペリフェラル |
+| `lism-settings-reset-<版>.uf2` | 設定を消す（キーマップ・登録した接続先などをすべて消します） |
+| `README.txt` | どれをどちらに書き込むか |
+| `THIRD-PARTY-LICENSES.txt` | FW に入っているソフトウェアと、そのライセンス |
+
+`cen` はセントラル、`per` はペリフェラルです。手元でビルドすると、版のない名前で `firmware_builds/` にできます。
+
+## FW を更新するとき（設定を引き継ぐ）
+
+> **リリースノートに「設定が消える」とある版（設定の保存領域を広げた 4mple Keeb Studio 対応の版など）に更新するときの手順です。**
+> その版をそのまま書き込むと、キーマップ・コンボ・BLE の登録などの設定がすべて消えます。
+> ほかの版の更新では、この手順はいりません。
+
+4mple Keeb Studio だけでできます（DYA Studio など、ほかのアプリは使いません）。
+
+1. **いまの FW のまま**、4mple Keeb Studio でキーボードにつなぎ、「バックアップ」→「ファイルに保存」で保存します。
+   項目はチェックを入れたままで大丈夫です。
+
+   <img src="docs/images/migration/1-save.png" alt="ファイルに保存" width="420">
+
+2. 左右とも、**先に設定を消す FW（`lism-settings-reset-<版>.uf2`）を書き込みます。**
+   そのあと、新しい FW を書き込みます。
+3. 4mple Keeb Studio でつなぎ直し、「バックアップ」→「ファイルから戻す」に、1 で保存したファイルを置きます。
+
+   <img src="docs/images/migration/2-restore-drop.png" alt="ファイルから戻す" width="420">
+
+4. 戻す内容が出るので、確かめて「戻す」を押します。
+
+   <img src="docs/images/migration/3-restore-confirm.png" alt="戻す前の確認" width="760">
+
+5. 画面の右上の保存ボタンを押して、キーボードに保存します。
+
+   <img src="docs/images/migration/4-save-bar.png" alt="キーボードに保存" width="236">
+
+6. BLE の登録（ペアリング情報）は戻りません。
+   相手の機器でキーボードを削除してから、登録し直してください。
+
+長押しの細かい設定（flavor など）は、前の FW にない設定なので、新しい FW の初期値から始まります。
+
+拡張ソケットのモジュール（キースイッチ、垂直・水平ロータリーエンコーダー、4wayスティック、トラックボール）は、FW を書き換えずに切り替えられます（[ZeroShift](https://github.com/4mplelab/zmk-feature-zeroshift)）。[ZeroShift の設定画面](https://te9no.github.io/zmk-feature-zeroshift/)で、Studio のロックを解除してからモジュールを選んで保存し、その側を再起動すると有効になります。
+
+<details>
+<summary>古い手順 (ローカルビルド)</summary>
 
 GitHub Actionsでのビルドは毎回2分-3分かかりますが、ローカル環境では40秒〜1分で完了します。(PCスペックによって前後します)  
 キーマップの変更など、少し試したいだけでも時間がかかるActionsに比べ、ローカルビルドなら素早く試行錯誤ができます。
@@ -32,7 +67,7 @@ GitHub Actionsでのビルドは毎回2分-3分かかりますが、ローカル
 
 ### 手順
 1.  **準備**  
-    1.  このリポジトリをPCにcloneします。
+    1.  このリポジトリをPCにcloneします（`git clone --recursive <URL>`。ビルド用スクリプトはsubmodule `tools/` にあります）。
     2.  Docker Desktopを起動します。
     3.  VS Codeでこのフォルダを開きます。
     4.  右下に表示される「Reopen in Container(コンテナーで再度開く)」ボタンをクリックします。  
@@ -46,6 +81,11 @@ GitHub Actionsでのビルドは毎回2分-3分かかりますが、ローカル
     > ビルドはCPUコアを最大限に活用して並列実行できます。  
     > 特に多くのファームウェアを一度にビルドする際に効果的です。  
     > 並列数は自動でCPUコア数に設定されますが、環境変数 `PARALLEL` で指定することも可能です（例: `PARALLEL=4 make all_p`）。
+
+    > [!NOTE]
+    > このブランチのcentral向けファームウェアはすべて最初から Studio の USB 接続(`studio-rpc-usb-uart`)を含んでいるため、
+    > `make` / `make all_p`（ZMK Studioサポートなし想定）と `make all_studio` / `make all_studio_p`（あり想定）は
+    > このブランチでは同じ7ファームウェアを生成します（`build.yaml`のartifact-nameに`studio`を含む個別エントリが無いため）。
 
     - **すべてのファームウェアを並列で一度に作成する場合(ZMK Studioサポートなし):**
       ```bash
@@ -85,12 +125,17 @@ GitHub Actionsでのビルドは毎回2分-3分かかりますが、ローカル
 
 ### 更新方法
 
+> [!WARNING]
+> **設定の保存領域を広げた版（4mple Keeb Studio 対応の版）に更新すると、キーボードに保存されている設定が一度すべて消えます。**
+> 書き込む前に、下の「[FW を更新するとき（設定を引き継ぐ）](#fw-を更新するとき設定を引き継ぐ)」の手順で設定を保存してください。
+
 この設定ファイル（リポジトリ）や、キーボードファームウェアのコア部分であるZMK等が更新された場合の手順です。
 
 1.  **最新版の取得**  
     VS Codeのターミナルで、以下のコマンドを実行して設定ファイルを最新の状態にします。
     ```bash
     git pull
+    git submodule update --init
     ```
 
 2.  **依存関係の更新**  
@@ -104,9 +149,6 @@ GitHub Actionsでのビルドは毎回2分-3分かかりますが、ローカル
     更新が完了したら、上記「ビルド（ファームウェア作成）」の手順でファームウェアを再作成してください。
 
 <br>
-
-<details>
-<summary>技術的な詳細情報</summary>
 
 ### 概要
 このリポジトリは、ZMKユーザー設定のローカルビルド環境を提供します。  
@@ -128,11 +170,13 @@ GitHub Actionsの`build-user-config.yml`に近いフローをVS Code Devcontaine
 - **Westワークスペース**（Git管理外）:
   - `_west/` 配下に依存取得物（zephyr, modules, zmk等）を配置
   - `_west/config/west.yml` は `config/west.yml` へのシンボリックリンク
-- **スクリプト**:
-  - `scripts/build-matrix.sh`: `build.yaml`のinclude行列を一括ビルド
-  - `scripts/build-single-select.sh`: `build.yaml`のエントリをメニュー化して選択ビルド
-  - `scripts/lib/build-helpers.sh`: 複数シールド対応、成果物コピーの共通ロジック
-  - `scripts/west-common.sh`: パス設定とツールチェック
+- **スクリプト**（submodule `tools/` = [tools-zmk-local-build](https://github.com/4mplelab/tools-zmk-local-build)）:
+  - `tools/zmk-config.mk`: Makefile本体（直下の `Makefile` から読み込む）
+  - `tools/setup-west.sh`: `_west` の初期化と `west update`
+  - `tools/scripts/build-matrix.sh`: `build.yaml`のinclude行列を一括ビルド
+  - `tools/scripts/build-single.sh`: `build.yaml`のエントリをメニュー化して選択ビルド
+  - `tools/scripts/lib/build-helpers.sh`: 成果物コピーの共通ロジック
+  - `tools/scripts/west-common.sh`: パス設定とツールチェック
 - **成果物**:
   - `firmware_builds/` に `*.uf2`（優先）または `*.bin` をコピー
 
@@ -149,6 +193,7 @@ make setup-west
 - `make` / `make matrix`: `build.yaml`に基づき全ファームウェアをビルド
 - `make single` / `make single-select`: ビルドするファームウェアを選択
 - `make clean`: `firmware_builds` フォルダを削除
+- `make licenses`: FW に入っているソフトウェアとライセンスの一覧 `THIRD-PARTY-LICENSES.txt` を作り直す（`config/west.yml` か `build.yaml` を変えたら実行してコミットする。古いままだとリリースが止まります）
 
 ### FAQ
 - **`.west`がリポジトリ直下にできてしまう**
@@ -184,3 +229,12 @@ LisM は左右どちらでも「セントラル（Central）」と「ペリフ�
 ## リンク
 - [ドキュメント](https://4mplelab.github.io/LisM/)
 - [販売ページ](https://shop.4mple-lab.com/items/119269662)
+
+
+## Chirakey 用の入力通知
+
+セントラルで `zmk-feature-input-stream`（4mplelab のフォーク、`feature/secure-stream-v2`）の、認証・暗号化のモード（`CONFIG_ZMK_INPUT_STREAM_SECURE=y`）を有効にしています。
+ペリフェラルと、設定を消す FW では有効にしません。
+
+- 初回だけ、Chirakey の接続中にキーボードで Studio を解除します（`&studio_unlock`）。アプリが自動で登録します。
+- 登録後は、Studio がロック中でも、押したキーとレイヤーを表示できます。

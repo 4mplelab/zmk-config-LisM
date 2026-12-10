@@ -1,0 +1,11 @@
+description: |
+  A socket pin that a LisM module needs held at a fixed level while that module is in use
+  (src/zeroshift/modules.c sets it when it starts the module).
+
+compatible: "lism,module-pin"
+
+properties:
+  gpios:
+    type: phandle-array
+    required: true
+    description: The pin; modules.c drives it low.

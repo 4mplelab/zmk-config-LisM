@@ -1,0 +1,4 @@
+/* Peripheral: send this half's trackball (when ZeroShift selects it) to the central. */
+&trackball_split {
+    device = <&module_trackball>;
+};
