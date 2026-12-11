@@ -8,7 +8,9 @@
 
 / {
     chosen {
-        zmk,kscan = &kscan0;
+        /* Main matrix only. Module keys are raised on row 4 by src/zeroshift/modules.c
+         * (a composite kscan with a zero-size mock gave phantom row 4 presses on Zephyr 4.1). */
+        zmk,kscan = &kscan1;
         zmk,physical-layout = &physical_key_layout;
     };
 
@@ -82,19 +84,6 @@
         >;
     };
 
-    kscan0: kscan0 {
-        compatible = "zmk,kscan-composite";
-        wakeup-source;
-
-        main {
-            kscan = <&kscan1>;
-        };
-        module {
-            row-offset = <4>;
-            kscan = <&kscan2>;
-        };
-    };
-
     kscan1: kscan1 {
         compatible = "zmk,kscan-gpio-matrix";
         diode-direction = "col2row";    // カソードが行
@@ -114,13 +103,6 @@
             , <&xiao_d 7  GPIO_ACTIVE_HIGH>                     // col3: D7
             , <&gpio0  9  GPIO_ACTIVE_HIGH>                     // col4: GPIO9(NFC1)
             ; 
-    };
-
-    kscan2: kscan2 {
-        compatible = "zmk,kscan-mock";
-        columns = <0>;
-        rows = <0>;
-        events = <0>;
     };
 
     encoder: encoder {

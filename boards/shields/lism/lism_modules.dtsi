@@ -10,18 +10,6 @@
  *   FPC5 = D5            stick down  / push & key switch / PAW3222 SCLK
  */
 
-/*
- * Scan only the main matrix. Module keys are raised directly by
- * src/zeroshift/modules.c on row 4. Do not use kscan0 (composite with the
- * zero-size mock kscan2): on Zephyr 4.1 it produces phantom presses on row 4
- * (scroll left/down/right stuck). See Obsidian Knowledge/lism-zephyr41-nfc-pin-stuck.
- */
-/ {
-    chosen {
-        zmk,kscan = &kscan1;
-    };
-};
-
 &spi0 {
     status = "okay";
     zephyr,deferred-init;

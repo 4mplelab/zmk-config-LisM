@@ -18,7 +18,6 @@ __pycache__/
 *.pyc
 node_modules/
 dist/
-build/
 
 # ZMK / Zephyr / West related
 # Local build directories (west build -d)

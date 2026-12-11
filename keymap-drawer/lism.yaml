@@ -1,7 +1,7 @@
 layout: {zmk_keyboard: lism}
 layers:
   Default Layer:
-  - '&rtd'
+  - {t: Q, h: 2x Esc}
   - W
   - E
   - R
@@ -158,7 +158,7 @@ layers:
   - '@'
   - '#'
   - $
-  - '&rmacro'
+  - emoji
   - F5
   - '['
   - ']'
@@ -245,3 +245,31 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
+combos:
+- p: [12, 13]
+  k: (
+  l: [Default Layer]
+- p: [11, 12]
+  k: '['
+  l: [Default Layer]
+- p: [11, 10]
+  k: '{'
+  l: [Default Layer]
+- p: [16, 17]
+  k: )
+  l: [Default Layer]
+- p: [17, 18]
+  k: ']'
+  l: [Default Layer]
+- p: [18, 19]
+  k: '}'
+  l: [Default Layer]
+- p: [6, 7]
+  k: '-'
+  l: [Default Layer]
+- p: [7, 8]
+  k: +
+  l: [Default Layer]
+- p: [1, 2]
+  k: '='
+  l: [Default Layer]

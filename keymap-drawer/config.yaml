@@ -1,11 +1,10 @@
 parse_config:
   zmk_combos:
     combo_df: {align: mid}
-    combo_ru: {align: top, slide: -0.35}
-    combo_ei: {align: top, slide: 0}
-    combo_wo: {align: top, slide: 0.25}
   raw_binding_map:
-    "&q_esc": {tap: Q, hold: "2x Esc"}
+    # Runtime defaults made on first start (q_esc_default / emoji_default in lism.keymap)
+    "&rtd 0": {tap: Q, hold: "2x Esc"}
+    "&rmacro 0": emoji
     # self behaviors
     "&kp RG(LEFT)":
       tap: $$mdi:page-previous-outline$$

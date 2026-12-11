@@ -3,21 +3,42 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - "config/lism.keymap"
+      - "config/lism.json"
       - "keymap-drawer/config.yaml"
+      - ".github/workflows/drawer-keymap.yml"
 
+# keymap-drawer reads combos only from "zmk,combos" nodes. LisM's default combos are runtime combos
+# (cormoran,runtime-combo-defaults) with the same properties, so parse a copy of the keymap with that
+# compatible renamed. caksoylar/keymap-drawer's reusable workflow has no step for this.
 jobs:
   draw:
-    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@main
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-    with:
-      commit_message: "[Draw] ${{ github.event.head_commit.message }}"
-      amend_commit: false
-      install_branch: "main"
-      keymap_patterns: "config/*.keymap"
-      json_path: "config"
-      config_path: keymap-drawer/config.yaml
-      output_folder: keymap-drawer
-      destination: "both"
-      parse_args: ""  # map of extra args to pass to `keymap parse`, e.g. "corne:'-l Def Lwr Rse' cradio:''"
-      draw_args: "LisM:'-j config/lism.json'"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install keymap-drawer
+        run: pipx install keymap-drawer==0.23.0
+
+      - name: Draw
+        run: |
+          tmp=$(mktemp -d)
+          sed 's/"cormoran,runtime-combo-defaults"/"zmk,combos"/' config/lism.keymap > "$tmp/lism.keymap"
+          keymap -c keymap-drawer/config.yaml parse -z "$tmp/lism.keymap" -o keymap-drawer/lism.yaml
+          keymap -c keymap-drawer/config.yaml draw keymap-drawer/lism.yaml -j config/lism.json -o keymap-drawer/lism.svg
+
+      - name: Commit
+        env:
+          MESSAGE: "[Draw] ${{ github.event.head_commit.message || 'keymap-drawer render' }}"
+        run: |
+          git add keymap-drawer/lism.yaml keymap-drawer/lism.svg
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "$MESSAGE"
+          git push
