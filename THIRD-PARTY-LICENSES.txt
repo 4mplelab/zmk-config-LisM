@@ -5,7 +5,7 @@ make licenses で作るファイルです（手で書き換えない）。build.
 ファームウェアに使われたファイルから一覧にしています。
 Made by `make licenses` (do not edit): every build in build.yaml, read with Zephyr's `west spdx`.
 
-west.yml: 4298fcd9f37effe18f45e11ae77f3c6ddc3282f2016a9da1163e006ba24e3efd
+west.yml: 95cd7bb684073dea72fd46b38f7826093a4936668d09bda32c6055be1cddf4b6
 build.yaml: 0a73e65b40095dfdf85410d4e2cdecba80a41e19b3c03525ea5cbc31a9132082
 
 - zmk  main+4mple  MIT  https://github.com/4mplelab/zmk
@@ -21,6 +21,7 @@ build.yaml: 0a73e65b40095dfdf85410d4e2cdecba80a41e19b3c03525ea5cbc31a9132082
 - zmk-feature-custom-settings  main  MIT  https://github.com/cormoran/zmk-feature-custom-settings
 - zmk-feature-default-layer  feat/settings-initialized-event  MIT  https://github.com/cormoran/zmk-feature-default-layer
 - zmk-feature-device-info  main  MIT  https://github.com/cormoran/zmk-feature-device-info
+- zmk-feature-endpoint-layout-shift  main  MIT  https://github.com/4mplelab/zmk-feature-endpoint-layout-shift
 - zmk-feature-input-stream  feature/secure-stream-v2  MIT  https://github.com/4mplelab/zmk-feature-input-stream
 - zmk-feature-os-detection  main  MIT  https://github.com/cormoran/zmk-feature-os-detection
 - zmk-feature-runtime-combo  main  MIT  https://github.com/cormoran/zmk-feature-runtime-combo
@@ -29,6 +30,7 @@ build.yaml: 0a73e65b40095dfdf85410d4e2cdecba80a41e19b3c03525ea5cbc31a9132082
 - zmk-feature-runtime-tapdance  main  MIT  https://github.com/cormoran/zmk-feature-runtime-tapdance
 - zmk-feature-watchdog  main  MIT  https://github.com/cormoran/zmk-feature-watchdog
 - zmk-feature-zeroshift  feature/studio-require-unlock  MIT  https://github.com/4mplelab/zmk-feature-zeroshift
+- zmk-layout-shift  v2-public-state-api  MIT  https://github.com/4mplelab/zmk-layout-shift
 - zmk-module-ble-management  main  MIT  https://github.com/cormoran/zmk-module-ble-management
 - zmk-module-runtime-input-processor  main  MIT  https://github.com/cormoran/zmk-module-runtime-input-processor
 - zmk-module-settings-rpc  main  MIT  https://github.com/cormoran/zmk-module-settings-rpc
@@ -1682,6 +1684,37 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
+zmk-feature-endpoint-layout-shift  https://github.com/4mplelab/zmk-feature-endpoint-layout-shift
+
+[LICENSE]
+
+MIT License
+
+Copyright (c) 2026 4mple Lab
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The hold-tap behavior is generated at build time from ZMK's
+app/src/behaviors/behavior_hold_tap.c, Copyright (c) 2020 The ZMK Contributors (MIT).
+
+------------------------------------------------------------------------------
+
 zmk-feature-input-stream  https://github.com/4mplelab/zmk-feature-input-stream
 
 [LICENSE]
@@ -1919,6 +1952,34 @@ MIT License
 
 Copyright (c) 2024 The ZMK Contributors
 Copyright (c) 2026 cormoran
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+
+zmk-layout-shift  https://github.com/4mplelab/zmk-layout-shift
+
+[LICENSE]
+
+MIT License
+
+Copyright (c) 2024 The ZMK Contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
