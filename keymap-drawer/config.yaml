@@ -132,9 +132,9 @@ parse_config:
     "&els_jis_tog": US/JIS
     "&els_jis_on": JIS
     "&els_jis_off": US
-    "&els_swap_tog": Ctrl⇄Cmd
-    "&els_swap_on": Ctrl⇄Cmd On
-    "&els_swap_off": Ctrl⇄Cmd Off
+    "&els_swap_tog": Swap
+    "&els_swap_on": Swap On
+    "&els_swap_off": Swap Off
 
 
   zmk_keycode_map:
