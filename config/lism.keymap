@@ -13,6 +13,13 @@
 #include <dt-bindings/zmk_behavior_default_layer/default_layer.h>
 #include <behaviors/vfx_status_led.dtsi>
 #include <dt-bindings/zmk/vfx_status_led.h>
+/*
+ * US -> JIS conversion and Ctrl/Cmd swap for each connection (kot149/zmk-layout-shift, 4mplelab fork, and
+ * 4mplelab/zmk-feature-endpoint-layout-shift). &kp becomes layout-aware; set in 4mple Keeb Studio の「接続」.
+ * Keep these after the other includes (the &kp override must come after behaviors.dtsi).
+ */
+#include <layout_shift_kp_override.dtsi>
+#include <endpoint_layout_shift.dtsi>
 
 /*
  * &mt and &lt use 4mplelab/zmk-feature-runtime-hold-tap (ZMK's own hold-tap code, copied at build

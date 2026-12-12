@@ -52,6 +52,9 @@
 
 長押しの細かい設定（flavor など）は、前の FW にない設定なので、新しい FW の初期値から始まります。
 
+JIS 設定の PC でも、記号がずれずに入力できます。
+4mple Keeb Studio の「接続」で、接続先ごとに「配列（US / JIS）」と「Ctrl の入れ替え」を選びます（[zmk-feature-endpoint-layout-shift](https://github.com/4mplelab/zmk-feature-endpoint-layout-shift)）。
+
 拡張ソケットのモジュール（キースイッチ、垂直・水平ロータリーエンコーダー、4wayスティック、トラックボール）は、FW を書き換えずに切り替えられます（[ZeroShift](https://github.com/4mplelab/zmk-feature-zeroshift)）。[ZeroShift の設定画面](https://te9no.github.io/zmk-feature-zeroshift/)で、Studio のロックを解除してからモジュールを選んで保存し、その側を再起動すると有効になります。
 
 <details>

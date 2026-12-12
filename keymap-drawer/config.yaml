@@ -128,6 +128,13 @@ parse_config:
 
     "&studio_unlock":
       tap: $$mdi:lock-open-variant-outline$$
+    # US/JIS and Ctrl/Cmd swap (zmk-feature-endpoint-layout-shift)
+    "&els_jis_tog": US/JIS
+    "&els_jis_on": JIS
+    "&els_jis_off": US
+    "&els_swap_tog": Ctrl⇄Cmd
+    "&els_swap_on": Ctrl⇄Cmd On
+    "&els_swap_off": Ctrl⇄Cmd Off
 
 
   zmk_keycode_map:

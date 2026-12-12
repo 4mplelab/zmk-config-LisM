@@ -92,5 +92,13 @@ manifest:
     - name: zmk-vfx-status-led
       remote: 4mplelab
       revision: main
+    # US -> JIS conversion and Ctrl/Cmd swap (4mplelab fork of kot149/zmk-layout-shift: public on/off API)
+    - name: zmk-layout-shift
+      remote: 4mplelab
+      revision: v2-public-state-api
+    # Which of them are on, for each connection (4mple Keeb Studio の「接続」)
+    - name: zmk-feature-endpoint-layout-shift
+      remote: 4mplelab
+      revision: main
   self:
     path: config
