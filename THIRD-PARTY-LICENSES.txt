@@ -6,7 +6,7 @@ make licenses で作るファイルです（手で書き換えない）。build.
 Made by `make licenses` (do not edit): every build in build.yaml, read with Zephyr's `west spdx`.
 
 west.yml: 95cd7bb684073dea72fd46b38f7826093a4936668d09bda32c6055be1cddf4b6
-build.yaml: 0a73e65b40095dfdf85410d4e2cdecba80a41e19b3c03525ea5cbc31a9132082
+build.yaml: 13cab7c9fbb2c98f5b65a2aec3343935ad238fa6324db9175d6649028a3b599e
 
 - zmk  main+4mple  MIT  https://github.com/4mplelab/zmk
 - cmsis  d1b8b20b6278  Apache-2.0  https://github.com/zephyrproject-rtos/cmsis

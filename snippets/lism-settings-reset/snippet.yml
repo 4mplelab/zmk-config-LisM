@@ -1,0 +1,3 @@
+name: lism-settings-reset
+append:
+  EXTRA_DTC_OVERLAY_FILE: settings_reset.overlay

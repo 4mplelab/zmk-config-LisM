@@ -1,0 +1,2 @@
+/* Erase the same 64 KB storage the keyboard firmware uses (see lism_storage.dtsi). */
+#include "../../boards/shields/lism/lism_storage.dtsi"

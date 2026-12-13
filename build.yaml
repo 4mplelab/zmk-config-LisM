@@ -25,4 +25,6 @@ include:
   # Reset
   - board: xiao_ble//zmk
     shield: settings_reset
+    # Same 64 KB storage as the keyboard firmware (the board default is 32 KB at 0xec000)
+    snippet: lism-settings-reset
     artifact-name: lism-settings-reset

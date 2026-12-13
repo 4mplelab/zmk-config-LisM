@@ -1,0 +1,28 @@
+/*
+ * Settings storage 32 KB -> 64 KB (both halves). The settings live here: keymap
+ * edits (one entry per changed key), Bluetooth bonds, runtime combos / macros /
+ * tap dances, encoder and trackball settings, ZeroShift. 32 KB left little room
+ * once most of the keymap is changed (NVS keeps one 4 KB sector free).
+ * The application partition gives up 32 KB (788 KB -> 756 KB; the right half uses
+ * about 53 %). SoftDevice and the UF2 bootloader stay where they are.
+ *
+ * Kept in its own file so the settings-reset firmware (snippet lism-settings-reset)
+ * erases this same 64 KB, not the board's default 32 KB.
+ *
+ * NOTE: moving the storage start erases the saved settings once, on the first
+ * flash of this firmware (keymap edits, Bluetooth pairings). See README.
+ */
+&flash0 {
+    partitions {
+        /delete-node/ partition@ec000;
+
+        storage_partition: partition@e4000 {
+            label = "Storage";
+            reg = <0x000e4000 0x00010000>;
+        };
+    };
+};
+
+&code_partition {
+    reg = <0x00027000 0x000bd000>;
+};
