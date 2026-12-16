@@ -38,9 +38,11 @@ manifest:
       remote: cormoran
       # main @ 2026-07-06 (zmk-v0.4.0.0 tag not published yet for this module)
       revision: main
+    # 4mplelab fork: active-layers follow the layer the keys are on (CONFIG_..._ACTIVE_LAYERS_TOP),
+    # so a scroll layer can be the default layer only
     - name: zmk-module-runtime-input-processor
-      remote: cormoran
-      revision: main
+      remote: 4mplelab
+      revision: feature/active-layers-top
     - name: zmk-behavior-runtime-sensor-rotate
       remote: cormoran
       # main @ 2026-07-05 (zmk-v0.4.0.0 tag not published yet for this module)

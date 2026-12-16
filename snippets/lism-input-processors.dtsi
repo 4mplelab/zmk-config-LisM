@@ -38,7 +38,8 @@
     };
 
     /*
-     * Scroll-only processors, one per half: while one of active-layers is on, the ball
+     * Scroll-only processors, one per half: while the keys are on one of active-layers
+     * (CONFIG_ZMK_RUNTIME_INPUT_PROCESSOR_ACTIVE_LAYERS_TOP; the auto mouse layer is skipped), the ball
      * scrolls (X/Y become horizontal/vertical wheel). Put before the pointer processor:
      * the wheel codes it emits pass the pointer processor (REL_X / REL_Y only) untouched.
      * The scroll layer is chosen in 4mple Keeb Studio (active layers). Default: layer 7, a
