@@ -5,8 +5,8 @@ make licenses で作るファイルです（手で書き換えない）。build.
 ファームウェアに使われたファイルから一覧にしています。
 Made by `make licenses` (do not edit): every build in build.yaml, read with Zephyr's `west spdx`.
 
-west.yml: 95cd7bb684073dea72fd46b38f7826093a4936668d09bda32c6055be1cddf4b6
-build.yaml: 13cab7c9fbb2c98f5b65a2aec3343935ad238fa6324db9175d6649028a3b599e
+west.yml: 25bd3ff14548f3a0ecda8eac47776e6bbf39c9029228056f10aa46693d1693ba
+build.yaml: feea8cc92e04c8a51e835d52b961f049601081f0fd8c3cbe3c196ea753e5c2e9
 
 - zmk  main+4mple  MIT  https://github.com/4mplelab/zmk
 - cmsis  d1b8b20b6278  Apache-2.0  https://github.com/zephyrproject-rtos/cmsis
@@ -29,10 +29,11 @@ build.yaml: 13cab7c9fbb2c98f5b65a2aec3343935ad238fa6324db9175d6649028a3b599e
 - zmk-feature-runtime-macro  main  MIT  https://github.com/cormoran/zmk-feature-runtime-macro
 - zmk-feature-runtime-tapdance  main  MIT  https://github.com/cormoran/zmk-feature-runtime-tapdance
 - zmk-feature-watchdog  main  MIT  https://github.com/cormoran/zmk-feature-watchdog
+- zmk-feature-web-firmware-updater  main  MIT  https://github.com/4mplelab/zmk-feature-web-firmware-updater
 - zmk-feature-zeroshift  feature/studio-require-unlock  MIT  https://github.com/4mplelab/zmk-feature-zeroshift
 - zmk-layout-shift  v2-public-state-api  MIT  https://github.com/4mplelab/zmk-layout-shift
 - zmk-module-ble-management  main  MIT  https://github.com/cormoran/zmk-module-ble-management
-- zmk-module-runtime-input-processor  main  MIT  https://github.com/cormoran/zmk-module-runtime-input-processor
+- zmk-module-runtime-input-processor  feature/active-layers-top  MIT  https://github.com/4mplelab/zmk-module-runtime-input-processor
 - zmk-module-settings-rpc  main  MIT  https://github.com/cormoran/zmk-module-settings-rpc
 - zmk-vfx-status-led  main  MIT  https://github.com/4mplelab/zmk-vfx-status-led
 - picolibc (the C library, linked in from the toolchain; BSD-style licences, per file)  (see below)
@@ -1920,6 +1921,36 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
+zmk-feature-web-firmware-updater  https://github.com/4mplelab/zmk-feature-web-firmware-updater
+
+[LICENSE]
+
+MIT License
+
+Copyright (c) 2024 The ZMK Contributors
+Copyright (c) 2026 4mple Lab
+Copyright (c) 2026 cormoran
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+
 zmk-feature-zeroshift  https://github.com/4mplelab/zmk-feature-zeroshift
 
 [LICENSE]
@@ -2053,7 +2084,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-zmk-module-runtime-input-processor  https://github.com/cormoran/zmk-module-runtime-input-processor
+zmk-module-runtime-input-processor  https://github.com/4mplelab/zmk-module-runtime-input-processor
 
 [LICENSE]
 
