@@ -20,6 +20,19 @@
 
 `cen` はセントラル、`per` はペリフェラルです。手元でビルドすると、版のない名前で `firmware_builds/` にできます。
 
+## FW を最新にする（v2.2.0 以降）
+
+v2.2.0 以降の FW は、ブラウザから更新できます。
+
+1. 右手を USB でつなぎ、[4mple Keeb Studio](https://4mple-keeb-studio.pages.dev/) でつなぐ
+2. キーボードでロックを解除し、「本体」の画面で **「最新にする」** を押す
+3. 右手が終わったら、案内に従って左手につなぎ替える
+
+[ファームウェア更新ページ](https://4mplelab.github.io/zmk-feature-web-firmware-updater/)からも、同じように更新できます。
+v2.1.1 以前からは、一度だけ `.uf2` を書き込んでください。
+
+この仕組みは [zmk-feature-web-firmware-updater](https://github.com/4mplelab/zmk-feature-web-firmware-updater) を使っています。リリースのたびに、FW をこのリポジトリの GitHub Pages に置きます（`release.yml` の `pages`）。
+
 ## FW を更新するとき（設定を引き継ぐ）
 
 > **リリースノートに「設定が消える」とある版（設定の保存領域を広げた 4mple Keeb Studio 対応の版など）に更新するときの手順です。**
