@@ -2,3 +2,22 @@
 &trackball_split {
     device = <&module_trackball>;
 };
+
+/*
+ * One USB serial port. The XIAO board makes a console port (board_cdc_acm_uart, Zephyr's
+ * cdc_acm_serial.dtsi) and web-firmware-updater-usb adds another, both named "LisM": only the web-firmware-updater one
+ * answers, and a browser cannot tell them apart. Drop the console one (it only printed the
+ * boot banner), as central.overlay does. For a log build, put zmk-usb-logging after
+ * lism-peripheral: it brings its own port and sets the console again.
+ */
+/ {
+    chosen {
+        /delete-property/ zephyr,console;
+        /delete-property/ zephyr,shell-uart;
+        /delete-property/ zephyr,uart-mcumgr;
+        /delete-property/ zephyr,bt-mon-uart;
+        /delete-property/ zephyr,bt-c2h-uart;
+    };
+};
+
+/delete-node/ &board_cdc_acm_uart;

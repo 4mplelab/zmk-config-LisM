@@ -87,3 +87,19 @@ jobs:
             dist/lism-*.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # The update page (zmk-feature-web-firmware-updater, 4mple Keeb Studio) downloads the firmware from GitHub Pages: release files
+  # have no CORS. Only the newest release is published. Needs Settings → Pages → Source: GitHub Actions, and the
+  # repository variable FIRMWARE_PAGES=true (set it once Pages is on; until then this job is skipped).
+  pages:
+    name: Publish the firmware for the update page
+    needs: release
+    if: vars.FIRMWARE_PAGES == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: 4mplelab/zmk-feature-web-firmware-updater/.github/workflows/publish-firmware.yml@main
+    with:
+      product: lism
+      licenses: THIRD-PARTY-LICENSES.txt

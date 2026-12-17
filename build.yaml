@@ -5,7 +5,7 @@ include:
   # Central = Right
   - board: xiao_ble//zmk
     shield: lism_left
-    snippet: lism-peripheral
+    snippet: "lism-peripheral web-firmware-updater-usb"
     artifact-name: lism-left-per
   - board: xiao_ble//zmk
     shield: lism_right
