@@ -52,6 +52,10 @@
 
 長押しの細かい設定（flavor など）は、前の FW にない設定なので、新しい FW の初期値から始まります。
 
+> **前の版（v1.x）に戻すときや、v1.x から v2.x にもう一度上げるときも、先に v2.1.1 以降の設定を消す FW を左右に書き込んでください。**
+> v1.x と v2.x では設定の保存場所が重なっていて、v1.x の設定を消す FW では一部が消えずに残ります。
+> 残った古い BLE の登録やキーマップを読むと、つながらなかったり、キーが「不明」になったりします。
+
 JIS 設定の PC でも、記号がずれずに入力できます。
 4mple Keeb Studio の「接続」で、接続先ごとに「配列（US / JIS）」と「Ctrl の入れ替え」を選びます（[zmk-feature-endpoint-layout-shift](https://github.com/4mplelab/zmk-feature-endpoint-layout-shift)）。
 

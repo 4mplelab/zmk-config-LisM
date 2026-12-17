@@ -18,3 +18,22 @@
          &scroll_runtime_input_processor_central &mouse_runtime_input_processor_central>;
 };
 
+
+/*
+ * One USB serial port. The XIAO board makes a console port (board_cdc_acm_uart, Zephyr's
+ * cdc_acm_serial.dtsi) and studio-rpc-usb-uart adds another, both named "LisM": only the
+ * Studio one answers, and a browser cannot tell them apart. Drop the console one (it only
+ * printed the boot banner). For a log build, put zmk-usb-logging after lism-central: it
+ * brings its own port and sets the console again.
+ */
+/ {
+    chosen {
+        /delete-property/ zephyr,console;
+        /delete-property/ zephyr,shell-uart;
+        /delete-property/ zephyr,uart-mcumgr;
+        /delete-property/ zephyr,bt-mon-uart;
+        /delete-property/ zephyr,bt-c2h-uart;
+    };
+};
+
+/delete-node/ &board_cdc_acm_uart;

@@ -49,3 +49,35 @@ function(lism_runtime_after_hold_tap)
   set_property(TARGET app PROPERTY SOURCES ${sources})
 endfunction()
 cmake_language(DEFER DIRECTORY ${APPLICATION_SOURCE_DIR} CALL lism_runtime_after_hold_tap)
+
+# The firmware version Keeb Studio shows (zmk-feature-device-info's ZMK_CONFIG_BUILD_VERSION). device-info
+# takes it from `git describe` of the config directory, but ZMK's GitHub workflow copies that directory
+# without .git (this repository is a Zephyr module), so release builds had none. Set it at the end:
+#   - LISM_FW_VERSION when given (local builds: -DLISM_FW_VERSION=v2.1.2-dev, the version being made);
+#   - the tag name on a GitHub tag build (a release);
+#   - otherwise device-info's own value.
+set(LISM_FW_VERSION "" CACHE STRING "Firmware version to report (local builds), e.g. v2.1.2-dev")
+function(lism_fw_version)
+  if(NOT CONFIG_ZMK_DEVICE_INFO_STUDIO_RPC)
+    return() # no device-info here (e.g. the peripheral half)
+  endif()
+  set(version "${LISM_FW_VERSION}")
+  if(NOT version AND "$ENV{GITHUB_REF_TYPE}" STREQUAL "tag")
+    set(version "$ENV{GITHUB_REF_NAME}")
+  endif()
+  if(NOT version)
+    return()
+  endif()
+  get_property(defs TARGET app PROPERTY COMPILE_DEFINITIONS)
+  list(FILTER defs INCLUDE REGEX "^ZMK_CONFIG_BUILD_VERSION=")
+  if(NOT defs)
+    message(WARNING "zmk-config-LisM: ZMK_CONFIG_BUILD_VERSION (zmk-feature-device-info) not found; firmware version ${version} not set.")
+    return()
+  endif()
+  get_property(defs TARGET app PROPERTY COMPILE_DEFINITIONS)
+  list(FILTER defs EXCLUDE REGEX "^ZMK_CONFIG_BUILD_VERSION=")
+  list(APPEND defs "ZMK_CONFIG_BUILD_VERSION=\"${version}\"")
+  set_property(TARGET app PROPERTY COMPILE_DEFINITIONS ${defs})
+  message(STATUS "zmk-config-LisM: firmware version ${version}")
+endfunction()
+cmake_language(DEFER DIRECTORY ${APPLICATION_SOURCE_DIR} CALL lism_fw_version)
