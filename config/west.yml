@@ -44,12 +44,16 @@ manifest:
       remote: 4mplelab
       revision: feature/active-layers-top
     - name: zmk-behavior-runtime-sensor-rotate
-      remote: cormoran
-      # main @ 2026-07-05 (zmk-v0.4.0.0 tag not published yet for this module)
-      revision: main
+      # 4mplelab fork: detents per trigger (何カチッで 1 回) from 4mple Keeb Studio
+      remote: 4mplelab
+      revision: feature/clicks-per-trigger
 
     # Firmware update from a browser over USB (MIT)
     - name: zmk-feature-web-firmware-updater
+      remote: 4mplelab
+      revision: main
+    # BLE name, transmit power and link strength from 4mple Keeb Studio (MIT)
+    - name: zmk-feature-ble-radio
       remote: 4mplelab
       revision: main
     - name: zmk-feature-device-info
