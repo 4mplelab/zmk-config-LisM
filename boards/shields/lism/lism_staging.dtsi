@@ -1,0 +1,24 @@
+/*
+ * Self-update (zmk-feature-web-firmware-updater): the new firmware is received into the XIAO's
+ * external 2 MB flash before it is copied over the running one. LisM uses that flash for nothing
+ * else (the board only turns its driver on to put the chip to sleep), so the first 756 KB, as large
+ * as the code partition, are set aside for it here. The module writes only inside this partition.
+ */
+&p25q16h {
+    partitions {
+        compatible = "fixed-partitions";
+        #address-cells = <1>;
+        #size-cells = <1>;
+
+        fw_staging_partition: partition@0 {
+            label = "fw-staging";
+            reg = <0x00000000 0x000bd000>;
+        };
+    };
+};
+
+/ {
+    chosen {
+        zmk,web-firmware-updater-staging = &fw_staging_partition;
+    };
+};

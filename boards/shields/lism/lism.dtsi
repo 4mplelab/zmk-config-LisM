@@ -239,3 +239,4 @@
 #include "lism_modules.dtsi"
 
 #include "lism_storage.dtsi"
+#include "lism_staging.dtsi"
