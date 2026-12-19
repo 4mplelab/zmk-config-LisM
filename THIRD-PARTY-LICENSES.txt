@@ -5,7 +5,7 @@ make licenses で作るファイルです（手で書き換えない）。build.
 ファームウェアに使われたファイルから一覧にしています。
 Made by `make licenses` (do not edit): every build in build.yaml, read with Zephyr's `west spdx`.
 
-west.yml: 25bd3ff14548f3a0ecda8eac47776e6bbf39c9029228056f10aa46693d1693ba
+west.yml: a0a6aafb9d9454a3a508aa562ffc59ac1a1531ce52f03a2850f459d47b677547
 build.yaml: feea8cc92e04c8a51e835d52b961f049601081f0fd8c3cbe3c196ea753e5c2e9
 
 - zmk  main+4mple  MIT  https://github.com/4mplelab/zmk
@@ -14,10 +14,11 @@ build.yaml: feea8cc92e04c8a51e835d52b961f049601081f0fd8c3cbe3c196ea753e5c2e9
 - mbedtls  4952e1328529  Apache-2.0 / GPL-2.0-or-later  (Apache-2.0 OR GPL-2.0-or-later: used under Apache-2.0)  https://github.com/zephyrproject-rtos/mbedtls
 - nanopb  7307ce399b81  Zlib  https://github.com/zephyrproject-rtos/nanopb
 - zephyr  v4.1.0+zmk-fixes  Apache-2.0 / BSD-3-Clause / CC0-1.0  https://github.com/zmkfirmware/zephyr
-- zmk-behavior-runtime-sensor-rotate  main  MIT  https://github.com/cormoran/zmk-behavior-runtime-sensor-rotate
+- zmk-behavior-runtime-sensor-rotate  feature/clicks-per-trigger  MIT  https://github.com/4mplelab/zmk-behavior-runtime-sensor-rotate
 - zmk-config-LisM    MIT
-- zmk-driver-paw3222  main  Apache-2.0  https://github.com/sekigon-gonnoc/zmk-driver-paw3222
+- zmk-driver-paw3222  feature/xy-resolution  Apache-2.0  https://github.com/4mplelab/zmk-driver-paw3222
 - zmk-fast-keymap  main  MIT  https://github.com/cormoran/zmk-feature-fast-keymap
+- zmk-feature-ble-radio  main  MIT  https://github.com/4mplelab/zmk-feature-ble-radio
 - zmk-feature-custom-settings  main  MIT  https://github.com/cormoran/zmk-feature-custom-settings
 - zmk-feature-default-layer  feat/settings-initialized-event  MIT  https://github.com/cormoran/zmk-feature-default-layer
 - zmk-feature-device-info  main  MIT  https://github.com/cormoran/zmk-feature-device-info
@@ -1502,7 +1503,7 @@ Apache License
 
 ------------------------------------------------------------------------------
 
-zmk-behavior-runtime-sensor-rotate  https://github.com/cormoran/zmk-behavior-runtime-sensor-rotate
+zmk-behavior-runtime-sensor-rotate  https://github.com/4mplelab/zmk-behavior-runtime-sensor-rotate
 
 [LICENSE]
 
@@ -1546,7 +1547,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 
 ------------------------------------------------------------------------------
 
-zmk-driver-paw3222  https://github.com/sekigon-gonnoc/zmk-driver-paw3222
+zmk-driver-paw3222  https://github.com/4mplelab/zmk-driver-paw3222
 
 [LICENSE]
 
@@ -1577,6 +1578,34 @@ MIT License
 
 Copyright (c) 2024 The ZMK Contributors
 Copyright (c) 2026 cormoran
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+
+zmk-feature-ble-radio  https://github.com/4mplelab/zmk-feature-ble-radio
+
+[LICENSE]
+
+MIT License
+
+Copyright (c) 2026 4mple Lab
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
