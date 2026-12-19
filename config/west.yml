@@ -22,8 +22,9 @@ manifest:
       revision: main+4mple
       import: app/west.yml
     - name: zmk-driver-paw3222
-      remote: sekigon-gonnoc
-      revision: main
+      # 4mplelab fork: the Y speed against X (custom setting simplelab__paw3222 / y_percent) for 4mple Keeb Studio
+      remote: 4mplelab
+      revision: feature/xy-resolution
 
     - name: zmk-module-ble-management
       remote: cormoran
