@@ -96,8 +96,9 @@ static void rotated(const struct device *dev, const struct sensor_trigger *trigg
     if (sensor_sample_fetch(dev) || sensor_channel_get(dev, trigger->chan, &value)) {
         return;
     }
+    /* The index of this hand (lism.dtsi `sensors`): the left hand 0, the right hand 1, whichever is central. */
     raise_zmk_sensor_event((struct zmk_sensor_event){
-        .sensor_index = 0,
+        .sensor_index = IS_ENABLED(CONFIG_SHIELD_LISM_R) ? 1 : 0,
         .channel_data_size = 1,
         .channel_data = {{.value = value, .channel = trigger->chan}},
         .timestamp = k_uptime_get()});

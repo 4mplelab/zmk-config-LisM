@@ -113,9 +113,14 @@
         status = "disabled";
     };
 
+    /*
+     * Two sensors: 0 = the left hand's encoder, 1 = the right hand's (src/zeroshift/modules.c sends
+     * the index of its hand), so each hand's turn has its own bindings (sensor-bindings has two).
+     * The encoder node is a disabled placeholder: modules.c drives module_encoder itself.
+     */
     sensors: sensors {
         compatible = "zmk,keymap-sensors";
-        sensors = <&encoder>;
+        sensors = <&encoder &encoder>;
         triggers-per-rotation = <6>;
     };
 

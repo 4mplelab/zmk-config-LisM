@@ -4,8 +4,8 @@
  * by src/zeroshift/modules.c only when ZeroShift selects it.
  *
  * FPC wiring (pcb/modules, see Obsidian Knowledge/lism-module-fpc-pinout):
- *   FPC2 = P0.10 (NFC2)  stick up    / encoder A / PAW3222 CS
- *   FPC3 = D6            stick right / encoder B / PAW3222 MOTION
+ *   FPC2 = P0.10 (NFC2)  stick up    / encoder B / PAW3222 CS
+ *   FPC3 = D6            stick right / encoder A / PAW3222 MOTION
  *   FPC4 = D4            stick left  / push & key switch / PAW3222 SDIO
  *   FPC5 = D5            stick down  / push & key switch / PAW3222 SCLK
  */
@@ -29,12 +29,16 @@
 };
 
 / {
-    /* Vertical and horizontal encoders share this wiring. */
+    /*
+     * Vertical and horizontal encoders share this wiring.
+     * A is FPC3 and B is FPC2, so turning right (vertical) or down (horizontal) is clockwise:
+     * the default scrolls down, as the apps show it (2026-12-21; before, both were reversed).
+     */
     module_encoder: module_encoder {
         compatible = "lism,deferred-ec11", "alps,ec11";
         zephyr,deferred-init;
-        a-gpios = <&gpio0 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-        b-gpios = <&xiao_d 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        a-gpios = <&xiao_d 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        b-gpios = <&gpio0 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
         steps = <12>;
     };
 
