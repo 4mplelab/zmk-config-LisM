@@ -5,7 +5,7 @@ make licenses で作るファイルです（手で書き換えない）。build.
 ファームウェアに使われたファイルから一覧にしています。
 Made by `make licenses` (do not edit): every build in build.yaml, read with Zephyr's `west spdx`.
 
-west.yml: a0a6aafb9d9454a3a508aa562ffc59ac1a1531ce52f03a2850f459d47b677547
+west.yml: 227f639b92e712b80ac72ea82dba382fee4459e74ae6105f719277eb50376f4c
 build.yaml: feea8cc92e04c8a51e835d52b961f049601081f0fd8c3cbe3c196ea753e5c2e9
 
 - zmk  main+4mple  MIT  https://github.com/4mplelab/zmk
@@ -35,7 +35,7 @@ build.yaml: feea8cc92e04c8a51e835d52b961f049601081f0fd8c3cbe3c196ea753e5c2e9
 - zmk-layout-shift  v2-public-state-api  MIT  https://github.com/4mplelab/zmk-layout-shift
 - zmk-module-ble-management  main  MIT  https://github.com/cormoran/zmk-module-ble-management
 - zmk-module-runtime-input-processor  feature/active-layers-top  MIT  https://github.com/4mplelab/zmk-module-runtime-input-processor
-- zmk-module-settings-rpc  main  MIT  https://github.com/cormoran/zmk-module-settings-rpc
+- zmk-module-settings-rpc  fix/get-activity-settings-values  MIT  https://github.com/4mplelab/zmk-module-settings-rpc
 - zmk-vfx-status-led  main  MIT  https://github.com/4mplelab/zmk-vfx-status-led
 - picolibc (the C library, linked in from the toolchain; BSD-style licences, per file)  (see below)
 
@@ -2141,7 +2141,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-zmk-module-settings-rpc  https://github.com/cormoran/zmk-module-settings-rpc
+zmk-module-settings-rpc  https://github.com/4mplelab/zmk-module-settings-rpc
 
 [LICENSE]
 
