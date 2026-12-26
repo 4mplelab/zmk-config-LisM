@@ -7,7 +7,7 @@
 &peripheral_listener {
     status = "okay";
     input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-         &scroll_runtime_input_processor_peripheral &mouse_runtime_input_processor_peripheral>;
+         &scroll_runtime_input_processor_peripheral &mouse_runtime_input_processor_peripheral &straighten_peripheral>;
 };
 
 &central_listener {
@@ -15,7 +15,7 @@
     device = <&module_trackball>;
     input-processors =
         <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-         &scroll_runtime_input_processor_central &mouse_runtime_input_processor_central>;
+         &scroll_runtime_input_processor_central &mouse_runtime_input_processor_central &straighten_central>;
 };
 
 

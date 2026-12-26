@@ -87,4 +87,21 @@
 
         #input-processor-cells = <0>;
     };
+
+    /*
+     * After the pointer processors (their turn first): takes sideways wobble out of near-vertical
+     * movements, for the 19 mm ball, whose up/down strokes come out as an arc. Off by default; the
+     * strength of each half is set in 4mple Keeb Studio (simplelab__straighten).
+     */
+    straighten_central: straighten_central {
+        compatible = "simplelab,input-processor-straighten";
+        setting-key = "central";
+        #input-processor-cells = <0>;
+    };
+
+    straighten_peripheral: straighten_peripheral {
+        compatible = "simplelab,input-processor-straighten";
+        setting-key = "periph";
+        #input-processor-cells = <0>;
+    };
 };

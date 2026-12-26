@@ -44,6 +44,10 @@ manifest:
     - name: zmk-module-runtime-input-processor
       remote: 4mplelab
       revision: feature/active-layers-top
+    # Straightens near-vertical trackball movements, for the 19 mm ball (4mple Keeb Studio の「縦の動きをまっすぐにする」)
+    - name: zmk-input-processor-straighten
+      remote: 4mplelab
+      revision: main
     - name: zmk-behavior-runtime-sensor-rotate
       # 4mplelab fork: detents per trigger (何カチッで 1 回) from 4mple Keeb Studio
       remote: 4mplelab
